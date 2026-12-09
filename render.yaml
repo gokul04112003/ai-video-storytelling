@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: storyforge-ai-studio
+    runtime: docker
+    dockerfilePath: ./docker/unified.Dockerfile
+    dockerContext: .
+    plan: standard
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: "*"
+    disk:
+      name: storyforge-storage
+      mountPath: /workspace/backend/uploads
+      sizeGB: 10
