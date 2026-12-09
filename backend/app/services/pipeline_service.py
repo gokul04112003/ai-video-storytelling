@@ -99,7 +99,7 @@ def run_project_analysis_pipeline(project_id: str, job_id: str) -> None:
                 }
                 for d, v in zip(detected, vis_list)
             ]
-            cap_list = caption_keyframes_batch(cap_inputs, use_blip=True)
+            cap_list = caption_keyframes_batch(cap_inputs, use_blip=settings.enable_hf_models)
 
             _update_job(db, job, "running", 54, f"Transcribing speaker audio with Whisper ({asset.filename})")
             shot_windows = [(d.start_time, d.end_time) for d in detected]
@@ -108,7 +108,7 @@ def run_project_analysis_pipeline(project_id: str, job_id: str) -> None:
                 media_path=Path(asset.file_path),
                 shot_windows=shot_windows,
                 motion_hints=motion_hints,
-                enable_whisper=True,
+                enable_whisper=settings.enable_hf_models,
             )
 
             for dshot, vis, cap, aud in zip(detected, vis_list, cap_list, aud_list):

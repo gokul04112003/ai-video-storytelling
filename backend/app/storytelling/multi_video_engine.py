@@ -10,6 +10,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 from app.ai.sentiment import extract_emotion
 from app.ai.vision_captioner import caption_keyframes_batch
 from app.audio_processing.audio_analyzer import analyze_media_shots_audio
+from app.core.config import settings
 from app.video_processing.shot_analyzer import analyze_shot_frames
 from app.video_processing.shot_detector import detect_shots_and_extract_keyframes
 
@@ -194,13 +195,13 @@ def analyze_clip_video(
         }
         for d, v in zip(detected, vis_list)
     ]
-    cap_list = caption_keyframes_batch(cap_inputs, use_blip=True)
+    cap_list = caption_keyframes_batch(cap_inputs, use_blip=settings.enable_hf_models)
 
     aud_list = analyze_media_shots_audio(
         media_path=video_path,
         shot_windows=[(d.start_time, d.end_time) for d in detected],
         motion_hints=[v.motion_energy for v in vis_list],
-        enable_whisper=True,
+        enable_whisper=settings.enable_hf_models,
     )
 
     events: list[dict] = []
