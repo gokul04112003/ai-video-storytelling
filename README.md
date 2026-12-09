@@ -1,85 +1,287 @@
-# AI-Based Video Storytelling Assistant
+# 🎬 AI-Based Video Storytelling Assistant
 
-An AI-powered video storytelling platform that ingests raw video and audio clips, detects shots, analyzes visual quality, audio rhythm, and emotion, sequences shots into coherent narrative arcs, and provides an interactive drag-and-drop timeline editor with live re-scoring, proxy video rendering, and NLE exports (EDL, XML, Storyboard PDF).
+An AI-powered video storytelling platform that transforms multiple raw video and audio clips into meaningful, engaging stories.
 
-## Key Features
+The platform analyzes visual quality, shot boundaries, audio rhythm, emotions, and scene context to automatically organize clips into coherent narrative sequences. It also provides an interactive drag-and-drop timeline editor, live storytelling scores, video previews, and professional editing exports.
 
-- **JWT Auth & RBAC**: Secure registration/login (`bcrypt` + `PyJWT`), per-user project isolation, and Admin Analytics role gating.
-- **Batch Media Ingestion**: Drag-and-drop upload for MP4, MOV, MKV, AVI, WEBM video and WAV/MP3 audio.
-- **Video & Shot Analysis (`app/video_processing/`)**:
-  - Automatic shot boundary detection via HSV histogram correlation and keyframe extraction (`shot_detector.py`).
-  - Quality & framing metrics: Laplacian blur, exposure, camera shakiness, Haar-cascade face counts, shot type (`wide`, `medium`, `close-up`), and camera movement (`static`, `pan`, `dynamic`) (`shot_analyzer.py`).
-- **Audio & Multimodal Understanding (`app/audio_processing/`, `app/ai/`)**:
-  - Audio type detection (`dialogue`, `music`, `ambient`, `silence`) and beat/BPM onset tracking (`audio_analyzer.py`).
-  - Scene captioning, object/activity tagging, emotion/sentiment extraction, TF-IDF + visual feature embeddings, KMeans scene clustering, and redundancy detection.
-- **Story Structure Engine (`app/storytelling/`)**:
-  - 5 narrative templates (`Classic Narrative Arc`, `Creator Vlog`, `Documentary`, `Travel Film`, `Event Highlights`).
-  - Graph-based sequencing (`networkx`), Storytelling Score (0–100) breakdown, 3 alternative candidate cuts, transition recommendations (`cut`, `fade`, `dissolve`, `match-cut`, `J-cut`, `L-cut`), and continuity warnings.
-- **Interactive Timeline & Exports**:
-  - Drag-and-drop clip reordering, accept/reject shots, transition editing, instant live re-scoring, and version saving.
-  - Low-resolution proxy MP4 preview rendering, CMX 3600 EDL export, Final Cut Pro / Premiere XML export, and multi-page Storyboard PDF export.
-- **Admin Dashboard**: System KPIs, most-used templates, storage usage (MB), and analysis job queue monitoring.
+## 🚀 Key Features
 
-## Project Structure
+### 🔐 1. Authentication & Authorization
+- Secure user registration and login.
+- Password hashing using bcrypt.
+- JWT-based authentication.
+- Role-Based Access Control (RBAC).
+- User-specific project isolation.
+- Admin dashboard access.
+
+### 🎥 2. Batch Media Ingestion
+- Upload multiple video and audio files.
+- Supports MP4, MOV, MKV, AVI, and WEBM video formats.
+- Supports WAV and MP3 audio formats.
+- Drag-and-drop upload interface.
+- Organized media management.
+
+### 🤖 3. AI-Powered Video Analysis
+- Automatic shot boundary detection.
+- Keyframe extraction.
+- Video quality assessment.
+- Blur detection using Laplacian variance.
+- Exposure analysis.
+- Camera shakiness detection.
+- Face detection using Haar cascades.
+- Shot classification: Wide, Medium, and Close-up.
+- Camera movement detection: Static, Pan, and Dynamic.
+
+### 🎵 4. Audio & Multimodal Analysis
+- Audio classification: Dialogue, Music, Ambient, and Silence.
+- Beat and BPM detection.
+- Audio rhythm analysis.
+- Scene captioning.
+- Object and activity recognition.
+- Emotion and sentiment analysis.
+- TF-IDF and visual feature embeddings.
+- KMeans-based scene clustering.
+- Duplicate and redundant scene detection.
+
+### 📖 5. Intelligent Storytelling Engine
+- Automatic story generation.
+- Five narrative templates:
+  - Classic Narrative Arc
+  - Creator Vlog
+  - Documentary
+  - Travel Film
+  - Event Highlights
+- Graph-based video sequencing using NetworkX.
+- Storytelling Score (0–100).
+- Three alternative candidate cuts.
+- Intelligent transition recommendations.
+- Continuity warnings.
+
+### 🎞️ 6. Interactive Timeline Editor
+- Drag-and-drop clip reordering.
+- Accept or reject individual shots.
+- Edit video transitions.
+- Live storytelling score updates.
+- Save different timeline versions.
+- Preview generated video sequences.
+
+### 📤 7. Video Rendering & Export
+- Low-resolution proxy MP4 rendering.
+- CMX 3600 EDL export.
+- Final Cut Pro XML export.
+- Adobe Premiere XML export.
+- Multi-page Storyboard PDF export.
+
+### 📊 8. Admin Dashboard
+- System performance KPIs.
+- Most-used storytelling templates.
+- Storage usage monitoring.
+- Background analysis job queue monitoring.
+- Administrative access control.
+
+## 🛠️ Technology Stack
+
+### Frontend
+- React.js
+- Vite
+- JavaScript
+- HTML5
+- CSS3
+
+### Backend
+- Python
+- FastAPI
+- REST APIs
+- SQLAlchemy
+- Pydantic v2
+
+### AI & Machine Learning
+- OpenCV
+- NumPy
+- Scikit-learn
+- NetworkX
+- TF-IDF
+- KMeans Clustering
+- Audio Analysis
+
+### Authentication & Security
+- JWT
+- bcrypt
+- Role-Based Access Control (RBAC)
+
+### Development Tools
+- Git
+- GitHub
+- VS Code
+- Postman
+
+## 📁 Project Structure
 
 ```text
 AI-Video-Storytelling/
+│
 ├── frontend/
 │   ├── src/
-│   │   ├── components/     # AuthForm, BatchUploader, ShotInspector, TimelineEditor
-│   │   ├── pages/          # AuthPage, DashboardPage, WorkspacePage, AdminPage
-│   │   ├── layouts/        # MainLayout
-│   │   ├── services/       # REST API client
-│   │   ├── hooks/          # useAuth, useProjectWorkspace
-│   │   └── assets/         # Studio CSS theme
-│   └── package.json
+│   │   ├── components/
+│   │   │   ├── StoryboardView.jsx
+│   │   │   ├── StoryNarratorPanel.jsx
+│   │   │   ├── TimelineEditor.jsx
+│   │   │   └── ToastProvider.jsx
+│   │   │
+│   │   ├── hooks/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   │
+│   ├── package.json
+│   └── vite.config.js
+│
 ├── backend/
 │   ├── app/
-│   │   ├── api/            # auth, projects, admin endpoints
-│   │   ├── core/           # config, logging, JWT security
-│   │   ├── models/         # SQLAlchemy database & ORM entities
-│   │   ├── schemas/        # Pydantic v2 schemas
-│   │   ├── services/       # Async pipeline orchestration
-│   │   ├── ai/             # captioning, sentiment, embeddings/clustering
-│   │   ├── video_processing/ # shot detection, quality analysis, proxy render, EDL/XML/PDF
-│   │   ├── audio_processing/ # audio classification & BPM tracking
-│   │   ├── storytelling/   # templates, transitions, story engine & scoring
+│   │   ├── api/
+│   │   ├── core/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   ├── ai/
+│   │   ├── video_processing/
+│   │   ├── audio_processing/
+│   │   ├── storytelling/
 │   │   └── main.py
+│   │
 │   ├── uploads/
 │   ├── tests/
 │   └── requirements.txt
+│
 ├── docs/
 ├── docker/
 ├── .gitignore
 └── README.md
 ```
 
-## Quick Start (Local)
+## ⚙️ Installation & Setup
 
-### 1. Backend
+### Prerequisites
+
+Make sure you have installed:
+
+- Python 3.10+
+- Node.js and npm
+- Git
+
+### 1. Clone the Repository
+
 ```bash
-cd AI-Video-Storytelling/backend
+git clone https://github.com/gokul04112003/ai-video-storytelling.git
+
+cd ai-video-storytelling
+```
+
+### 2. Backend Setup
+
+Open a terminal:
+
+```bash
+cd backend
+```
+
+Install Python dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Start the backend server:
+
+```bash
 python -m uvicorn app.main:app --reload --port 8000
 ```
 
-Demo accounts seeded automatically on first launch:
-- **Creator**: `creator@storystudio.ai` / `creator123`
-- **Admin**: `admin@storystudio.ai` / `admin123`
+Backend API:
 
-### 2. Frontend
+```text
+http://localhost:8000
+```
+
+### 3. Frontend Setup
+
+Open another terminal from the project root:
+
 ```bash
-cd AI-Video-Storytelling/frontend
+cd frontend
+```
+
+Install dependencies:
+
+```bash
 npm install
+```
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
 
-Open `http://localhost:5173`.
+Frontend:
 
-### 3. Run Tests & Frontend Build
+```text
+http://localhost:5173
+```
+
+## 🧪 Testing
+
+### Backend Tests
+
 ```bash
-cd AI-Video-Storytelling/backend
+cd backend
 python -m pytest -v
+```
 
-cd ../frontend
+### Frontend Build
+
+```bash
+cd frontend
 npm run build
 ```
+
+## 🔒 Security Notes
+
+- Passwords should be stored using secure password hashing.
+- JWT secrets must be stored in environment variables.
+- Never commit `.env` files or API keys.
+- Validate uploaded media files.
+- Protect private API endpoints with authentication.
+- Apply role-based permissions to administrative endpoints.
+
+## 🎯 Project Objective
+
+The main objective of this project is to simplify video editing by using Artificial Intelligence and Machine Learning to understand video content and automatically generate meaningful stories.
+
+Instead of manually reviewing and arranging every clip, users can upload multiple videos and let the system analyze, organize, and recommend suitable storytelling sequences.
+
+## 🔮 Future Enhancements
+
+- Multilingual AI voice narration.
+- Tamil, English, and Tanglish narration support.
+- Advanced generative AI storytelling.
+- Automatic subtitle generation.
+- More intelligent scene transitions.
+- Cloud-based video processing.
+- Advanced video editing capabilities.
+
+## 👨‍💻 Author
+
+**Gokul Raj**
+
+AI & Machine Learning | Full Stack Development
+
+GitHub: https://github.com/gokul04112003
+
+---
+
+⭐ If you find this project interesting, consider giving it a star!
+
+**AI-Based Video Storytelling Assistant – Transforming Raw Clips into Meaningful Stories.**
